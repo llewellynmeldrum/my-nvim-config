@@ -31,15 +31,16 @@ return {
                 lsp_format = lsp_format_opt,
             }
         end,
-        formatters_by_ft = {
-            lua = { "stylua" },
-            c = { "clang-format" },
-            cpp = { "clang-format" },
-            objc = { "clang-format" },
-            objcpp = { "clang-format" },
-        },
         formatters = {
             stylua = {},
+            clang_format = {
+                command = "clang-format-22",
+            },
+        },
+        formatters_by_ft = {
+            lua = { "stylua" },
+            c = { "clang_format" },
+            cpp = { "clang_format" },
         },
     },
 }

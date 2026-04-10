@@ -55,7 +55,21 @@ return {
         -- See `:help telescope.builtin`
         local builtin = require("telescope.builtin")
         --- Lists available help tags and opens a new window with the relevant help info on `<cr>`
-        vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
+        local function live_grep_headers_cwd()
+            builtin.grep_string({
+                prompt_title = "Grep word in header files in cwd.",
+                search = vim.fn.expand("<cword>"),
+                additional_args = {
+                    "--max-depth",
+                    "3",
+                    "--glob",
+                    "*.h",
+                    "--glob",
+                    "*.hpp",
+                },
+            })
+        end
+        vim.keymap.set("n", "<leader>sh", live_grep_headers_cwd, { desc = "[S]earch [H]eaders (.h/.hpp)" })
 
         vim.keymap.set("n", "gm", ":Man <C-r><C-w><CR>", { desc = "Open man page for word under cursor" })
 

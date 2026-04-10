@@ -1,6 +1,6 @@
 vim.env.PATH = "/usr/bin/java" .. vim.env.PATH
 vim.g.nvim_start_cwd = vim.fn.getcwd()
-TAB_WIDTH = 4 -- for real languages, like c, c++ etc
+TAB_WIDTH = 4
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "

@@ -18,6 +18,9 @@ vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>')
 vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>')
 vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>')
 
+local inc_fxr_path = "/Users/llewie/code/upstream/llvm/source/clang-tools-extra/clang-include-fixer/tool/clang-include-fixer.py"
+vim.keymap.set("n", "<leader>cf", "<cmd>pyfile" .. inc_fxr_path .. "<CR>", { desc = "Toggle [r]eading [m]ode" })
+
 local function force_unbind(modes, keybind)
     vim.keymap.set(modes, keybind, "<Nop>", { noremap = true, silent = true })
 end
